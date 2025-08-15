@@ -1,6 +1,30 @@
-[![Build Status](https://travis-ci.org/QuiteRSS/quiterss.svg?branch=master)](https://travis-ci.org/QuiteRSS/quiterss)
-[![Build status](https://ci.appveyor.com/api/projects/status/5lr4m5jxf2ad4f5r/branch/master?svg=true)](https://ci.appveyor.com/project/Funcy-dcm/quiterss/branch/master)
-[![Codacy Badge](https://api.codacy.com/project/badge/Grade/ed6473aef4dd4c5aba8cf1dbbc8c6383)](https://www.codacy.com/app/Funcy-dcm/quiterss?utm_source=github.com&utm_medium=referral&utm_content=QuiteRSS/quiterss&utm_campaign=badger)
+# Fork of QuiteRss, ported to Qt6
+
+Most changes affect the deprecated QtWebKit, which was mostly replaced by QtWebEngine. However a lot of functionality from QtWebKit is not available in QtWebEngine.
+Multiple features are probably broken now, like additional RSS link detection within feeds or adblock, but core functionality should work.
+
+## Dependencies
+
+(Debian 13)
+```
+qt6-base-dev qt6-multimedia-dev qt6-webengine-dev qt6-5compat-dev
+```
+
+## Building
+
+```sh
+mkdir build && cd build
+qmake CONFIG+=release PREFIX=/usr/local ../QuiteRSS.pro
+make -j3
+make install
+```
+
+## QtWebEngine Notes
+
+- DOM manipulation changed, there is no "Element" class anymore and most queries/modifications must now run asynchronously through JavaScript via `QtWebEnginePage->runJavaScript("code", [](QVariant result){ ...callback... })`.
+- Multiple signals that are present (and were used) in QtWebKit are not present in QtWebEngine
+
+# Original README
 
 Copyright (C) 2011-2021 QuiteRSS Team <quiterssteam@gmail.com>
 
