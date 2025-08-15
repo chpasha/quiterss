@@ -25,7 +25,7 @@
 #include <QtSql/qsqlresult.h>
 
 class QVariant;
-template <typename T> class QVector;
+// template <typename T> class QVector;
 
 class SqlCachedResultPrivate;
 
@@ -56,7 +56,7 @@ protected:
   int colCount() const;
   ValueCache &cache();
 
-#ifdef HAVE_QT5
+#if defined HAVE_QT5 or defined HAVE_QT6
   void detachFromResultSet();
   void setNumericalPrecisionPolicy(QSql::NumericalPrecisionPolicy policy);
 #endif

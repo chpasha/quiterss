@@ -20,7 +20,7 @@
 
 #define mainApp MainApplication::getInstance()
 
-#ifdef HAVE_QT5
+#if defined HAVE_QT5 or defined HAVE_QT6
 #include <QtWidgets>
 #else
 #include <QtGui>

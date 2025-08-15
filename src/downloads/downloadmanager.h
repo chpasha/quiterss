@@ -18,7 +18,8 @@
 #ifndef DOWNLOADMANAGER_H
 #define DOWNLOADMANAGER_H
 
-#ifdef HAVE_QT5
+#include <QWidget>
+#if defined HAVE_QT5 or defined HAVE_QT6
 #include <QtWidgets>
 #else
 #include <QtGui>

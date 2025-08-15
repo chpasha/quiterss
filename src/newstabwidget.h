@@ -18,13 +18,13 @@
 #ifndef NEWSTABWIDGET_H
 #define NEWSTABWIDGET_H
 
-#ifdef HAVE_QT5
+#if defined HAVE_QT5 or defined HAVE_QT6
 #include <QtWidgets>
 #else
 #include <QtGui>
 #endif
 #include <QtSql>
-#include <QtWebKit>
+#include <QtWebEngineWidgets>
 
 #include "feedsproxymodel.h"
 #include "feedsmodel.h"

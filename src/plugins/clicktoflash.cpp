@@ -65,9 +65,8 @@
 #include <QFrame>
 #include <QMenu>
 #include <QTimer>
-#include <QWebView>
+#include <QWebEngineView>
 #include <QNetworkRequest>
-#include <QWebHitTestResult>
 
 QUrl ClickToFlash::acceptedUrl;
 QStringList ClickToFlash::acceptedArgNames;
@@ -143,12 +142,14 @@ void ClickToFlash::toWhitelist()
 
 void ClickToFlash::hideObject()
 {
+    /*
   findElement();
   if (!element_.isNull()) {
     element_.setStyleProperty("visibility", "hidden");
   } else {
     hide();
   }
+*/
 }
 
 void ClickToFlash::findElement()
@@ -156,8 +157,9 @@ void ClickToFlash::findElement()
   if (!loadButton_)
     return;
 
+#if 0
   QPoint objectPos = page_->view()->mapFromGlobal(loadButton_->mapToGlobal(loadButton_->pos()));
-  QWebFrame* objectFrame = page_->frameAt(objectPos);
+  QWebEngineFrame* objectFrame = page_->frameAt(objectPos);
   QWebHitTestResult hitResult;
   QWebElement hitElement;
 
@@ -175,7 +177,7 @@ void ClickToFlash::findElement()
   // HitTestResult failed, trying to find element by src
   // attribute in elements at all frames on page (less accurate)
 
-  QList<QWebFrame*> frames;
+  QList<QWebEngineFrame*> frames;
   frames.append(objectFrame);
   frames.append(page_->mainFrame());
 
@@ -199,6 +201,7 @@ void ClickToFlash::findElement()
     }
     frames += frame->childFrames();
   }
+#endif
 }
 
 void ClickToFlash::load()
@@ -218,12 +221,13 @@ void ClickToFlash::load()
         "this.parentNode.replaceChild(c2f_substituteElement,this);setTimeout(function(){"
         "c2f_parentNode.replaceChild(c2f_clone,c2f_substituteElement);},250);";
 
-    element_.evaluateJavaScript(js);
+    // element_.runJavaScript(js);
   }
 }
 
-bool ClickToFlash::checkUrlOnElement(QWebElement el)
+bool ClickToFlash::checkUrlOnElement(QVariant el)
 {
+    /*
   QString checkString = el.attribute("src");
   if (checkString.isEmpty()) {
     checkString = el.attribute("data");
@@ -235,10 +239,13 @@ bool ClickToFlash::checkUrlOnElement(QWebElement el)
   checkString = page_->mainFrame()->url().resolved(QUrl(checkString)).toString(QUrl::RemoveQuery);
 
   return url_.toEncoded().contains(checkString.toUtf8());
+*/
+    return false;
 }
 
-bool ClickToFlash::checkElement(QWebElement el)
+bool ClickToFlash::checkElement(QVariant el)
 {
+    /*
   if (argumentNames_ == el.attributeNames()) {
     foreach (const QString &name, argumentNames_) {
       if (argumentValues_.indexOf(el.attribute(name)) == -1) {
@@ -247,5 +254,6 @@ bool ClickToFlash::checkElement(QWebElement el)
     }
     return true;
   }
+*/
   return false;
 }

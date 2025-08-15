@@ -37,6 +37,12 @@ isEqual(QT_MAJOR_VERSION, 5) {
   equals(WEBKIT_ALPHA, true) {
       DEFINES += WEBKIT_ALPHA
   }
+} else:isEqual(QT_MAJOR_VERSION, 6) {
+  QT += widgets gui core network xml printsupport sql multimedia webenginewidgets core5compat
+  DEFINES += HAVE_QT6
+  equals(WEBKIT_ALPHA, true) {
+      DEFINES += WEBKIT_ALPHA
+  }
 } else {
   QT += core gui network xml webkit sql
   os2 {
@@ -54,6 +60,9 @@ TEMPLATE = app
 
 HEADERS += \
     src/VersionNo.h \
+    src/common/qmediaplaylist.h \
+    src/common/qmediaplaylist_p.h \
+    src/common/qplaylistfileparser.h \
     src/parseobject.h \
     src/optionsdialog.h \
     src/newsview/newsview.h \
@@ -124,6 +133,9 @@ HEADERS += \
     src/main/globals.h \
 
 SOURCES += \
+    src/common/qmediaplaylist.cpp \
+    src/common/qmediaplaylist_p.cpp \
+    src/common/qplaylistfileparser.cpp \
     src/parseobject.cpp \
     src/optionsdialog.cpp \
     src/newsview/newsview.cpp \
@@ -226,9 +238,8 @@ isEmpty(SYSTEMQTSA) {
 } else {
   CONFIG += qtsingleapplication
 }
-isEqual(QT_MAJOR_VERSION, 5) {
-  include(3rdparty/qftp/qftp.pri)
-}
+include(3rdparty/qftp/qftp.pri)
+
 include(3rdparty/sqlite.pri)
 include(lang/lang.pri)
 include(3rdparty/qupzilla/qupzilla.pri)

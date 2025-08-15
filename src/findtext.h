@@ -18,8 +18,10 @@
 #ifndef FINDTEXT_H
 #define FINDTEXT_H
 
-#ifdef HAVE_QT5
+#if defined HAVE_QT5 or HAVE_QT6
 #include <QtWidgets>
+#include <QLineEdit>
+#include <QLabel>
 #else
 #include <QtGui>
 #endif

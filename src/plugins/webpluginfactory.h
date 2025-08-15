@@ -18,6 +18,30 @@
 #ifndef WEB_PLUGIN_FACTORY_H
 #define WEB_PLUGIN_FACTORY_H
 
+// QWebPluginFactory is not available in QT6
+
+#if defined HAVE_QT6
+#include <QObject>
+
+
+class WebPage;
+
+class WebPluginFactory : public QObject
+{
+public:
+    struct Plugin {};
+    WebPluginFactory(WebPage *page);
+
+    virtual QObject *create(const QString &mimeType, const QUrl &url,
+                            const QStringList &argumentNames,
+                            const QStringList &argumentValues) const;
+    QList<WebPluginFactory::Plugin> plugins() const;
+
+private:
+    WebPage *page_;
+
+};
+#else
 #include <QWebPluginFactory>
 
 class WebPage;
@@ -36,4 +60,5 @@ private:
   WebPage *page_;
 
 };
+#endif // HAVE_QT6
 #endif // WEB_PLUGIN_FACTORY_H

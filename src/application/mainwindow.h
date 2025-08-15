@@ -18,10 +18,10 @@
 #ifndef MAINWINDOW_H
 #define MAINWINDOW_H
 
-#ifdef HAVE_QT5
+#if defined HAVE_QT5 or defined HAVE_QT6
 #include <QtWidgets>
 #include <QMediaPlayer>
-#include <QMediaPlaylist>
+#include "qmediaplaylist.h"
 #else
 #include <QtGui>
 #ifdef HAVE_PHONON
@@ -30,11 +30,11 @@
 #endif
 #endif
 #include <QtSql>
-#include <QtWebKit>
+#include <QtWebEngineWidgets>
 #include <QPrintDialog>
 #include <QPrintPreviewDialog>
 #include <QPrinter>
-#include <QSound>
+#include <QSoundEffect>
 
 #include "categoriestreewidget.h"
 #include "feedsmodel.h"
@@ -309,11 +309,11 @@ public slots:
   void slotUpdateStatus(int feedId, bool changed = true);
   void setNewsFilter(QAction*, bool clicked = true);
   void slotCloseTab(int index);
-  QWebPage *createWebTab(QUrl url = QUrl());
+  QWebEnginePage *createWebTab(QUrl url = QUrl());
   void feedsModelReload(bool checkFilter = false);
   void setStatusFeed(int feedId, QString status);
-  void slotPrint(QWebFrame *frame = 0);
-  void slotPrintPreview(QWebFrame* frame = 0);
+  void slotPrint(QWebEngineFrame *frame = 0);
+  void slotPrintPreview(QWebEngineFrame* frame = 0);
 
 signals:
   void signalQuitApp();
@@ -358,7 +358,7 @@ private slots:
   void slotFeedsViewportUpdate();
   void slotPlaySoundNewNews();
 
-#ifdef HAVE_QT5
+#if defined HAVE_QT5 or defined HAVE_QT6
   void mediaStatusChanged(QMediaPlayer::MediaStatus status);
   void mediaError(QMediaPlayer::Error error);
 #endif
@@ -705,7 +705,7 @@ private:
   int openingFeedAction_;
   bool openNewsWebViewOn_;
 
-#ifdef HAVE_QT5
+#if defined HAVE_QT5 or defined HAVE_QT6
   QMediaPlayer *mediaPlayer_;
   QMediaPlaylist *playlist_;
 #else

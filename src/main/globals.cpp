@@ -17,9 +17,9 @@
 * ============================================================ */
 #include "globals.h"
 
-#ifdef HAVE_QT5
+#if defined HAVE_QT5 or defined HAVE_QT6
 #include <QStandardPaths>
-#include <QWebPage>
+#include <QWebEnginePage>
 #else
 #include <QDesktopServices>
 #include <qwebkitversion.h>
@@ -72,8 +72,8 @@ void Globals::init()
     cacheDir_ = "cache";
     soundNotifyDir_ = "sound";
   } else {
-#ifdef HAVE_QT5
-    dataDir_ = QStandardPaths::writableLocation(QStandardPaths::DataLocation);
+#if defined HAVE_QT5 or defined HAVE_QT6
+    dataDir_ = QStandardPaths::writableLocation(QStandardPaths::AppLocalDataLocation);
     cacheDir_ = QStandardPaths::writableLocation(QStandardPaths::CacheLocation);
 #else
     dataDir_ = QDesktopServices::storageLocation(QDesktopServices::DataLocation);

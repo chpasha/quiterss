@@ -17,7 +17,7 @@
 * ============================================================ */
 #include "logfile.h"
 
-#ifdef HAVE_QT5
+#if defined HAVE_QT5 or defined HAVE_QT6
 #include <QStandardPaths>
 #else
 #include <QDesktopServices>
@@ -31,7 +31,7 @@ LogFile::LogFile()
 {
 }
 
-#ifdef HAVE_QT5
+#if defined HAVE_QT5 or defined HAVE_QT6
 void LogFile::msgHandler(QtMsgType type, const QMessageLogContext &, const QString &msg)
 {
   if (!globals.isInit_)
@@ -56,7 +56,7 @@ void LogFile::msgHandler(QtMsgType type, const QMessageLogContext &, const QStri
 
   QTextStream stream;
   stream.setDevice(&file);
-  stream.setCodec("UTF-8");
+  stream.setEncoding(QStringConverter::Encoding::Utf8);// setCodec("UTF-8");
 
   if (file.isOpen()) {
     QString currentDateTime = QDateTime::currentDateTime().toString("dd.MM.yyyy hh:mm:ss.zzz");

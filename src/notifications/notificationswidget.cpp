@@ -60,7 +60,7 @@ NotificationWidget::NotificationWidget(QList<int> idFeedList,
   bool showButtonDeleteNotify;
 
   if (idFeedList.count()) {
-    screen_ = mainApp->mainWindow()->screenNotify_;
+      screen_ = QApplication::screens().at(mainApp->mainWindow()->screenNotify_);
     position_ = mainApp->mainWindow()->positionNotify_;
     transparency_ = mainApp->mainWindow()->transparencyNotify_;
     timeShowNews_ = mainApp->mainWindow()->timeShowNewsNotify_;
@@ -81,7 +81,7 @@ NotificationWidget::NotificationWidget(QList<int> idFeedList,
     closeNotify_ = mainApp->mainWindow()->closeNotify_;
   } else {
     OptionsDialog *options = qobject_cast<OptionsDialog*>(parentWidget);
-    screen_ = options->screenNotify_->currentIndex();
+    screen_ = QApplication::screens().at(options->screenNotify_->currentIndex());
     position_ = options->positionNotify_->currentIndex();
     transparency_ = options->transparencyNotify_->value();
     timeShowNews_ = options->timeShowNewsNotify_->value();
@@ -106,8 +106,8 @@ NotificationWidget::NotificationWidget(QList<int> idFeedList,
     }
   }
 
-  if (screen_ == -1) {
-    screen_ = QApplication::desktop()->screenNumber(mainApp->mainWindow());
+  if (screen_ == nullptr) {
+      screen_ = mainApp->mainWindow()->screen();
   }
 
   int transparency = 255*(100-transparency_)/100;
@@ -134,7 +134,7 @@ NotificationWidget::NotificationWidget(QList<int> idFeedList,
         "image: url(:/images/closeHover); }");
 
   QHBoxLayout *titleLayout = new QHBoxLayout();
-  titleLayout->setMargin(4);
+  titleLayout->setContentsMargins(4,4,4,4);
   titleLayout->setSpacing(5);
   titleLayout->addWidget(iconTitle_);
   titleLayout->addWidget(textTitle_, 1);
@@ -170,7 +170,7 @@ NotificationWidget::NotificationWidget(QList<int> idFeedList,
   nextButton_->setStyleSheet("background: none;");
 
   QHBoxLayout *bottomLayout = new QHBoxLayout();
-  bottomLayout->setMargin(2);
+  bottomLayout->setContentsMargins(2,2,2,2);
   bottomLayout->setSpacing(1);
   bottomLayout->addSpacing(3);
   bottomLayout->addWidget(numPage_);
@@ -194,7 +194,7 @@ NotificationWidget::NotificationWidget(QList<int> idFeedList,
   stackedWidget_->setStyleSheet("background: none;");
 
   QVBoxLayout *mainLayout = new QVBoxLayout();
-  mainLayout->setMargin(1);
+  mainLayout->setContentsMargins(1,1,1,1);
   mainLayout->setSpacing(0);
   mainLayout->addWidget(titlePanel_);
   mainLayout->addWidget(stackedWidget_);
@@ -209,7 +209,7 @@ NotificationWidget::NotificationWidget(QList<int> idFeedList,
                             arg(color.blue()).arg(transparency));
 
   QVBoxLayout *layout = new QVBoxLayout();
-  layout->setMargin(0);
+  layout->setContentsMargins(0,0,0,0);
   layout->addWidget(mainWidget);
 
   setLayout(layout);
@@ -399,8 +399,8 @@ NotificationWidget::~NotificationWidget()
 
 void NotificationWidget::showEvent(QShowEvent*)
 {
-#ifdef HAVE_QT5
-  const QRect screenGeometry = QGuiApplication::screens().at(screen_)->availableGeometry();
+#if defined HAVE_QT5 or defined HAVE_QT6
+  const QRect screenGeometry = screen_->availableGeometry();
 #else
   const QRect screenGeometry = QApplication::desktop()->availableGeometry(screen_);
 #endif
@@ -453,7 +453,7 @@ void NotificationWidget::addPage(bool next)
   if (next) pageLayout_->addStretch();
 
   pageLayout_ = new QVBoxLayout();
-  pageLayout_->setMargin(5);
+  pageLayout_->setContentsMargins(5,5,5,5);
   pageLayout_->setSpacing(0);
   QWidget *pageWidget = new QWidget(this);
   pageWidget->setLayout(pageLayout_);

@@ -17,6 +17,31 @@
 * ============================================================ */
 #include "webpluginfactory.h"
 
+#if defined HAVE_QT6
+
+WebPluginFactory::WebPluginFactory(WebPage *page)
+    : QObject()
+    , page_(page)
+{
+
+}
+QObject* WebPluginFactory::create(const QString &mimeType, const QUrl &url,
+                                  const QStringList &argumentNames,
+                                  const QStringList &argumentValues) const
+{
+    (void)mimeType;
+    (void)url;
+    (void)argumentNames;
+    (void)argumentValues;
+    return nullptr;
+}
+
+QList<WebPluginFactory::Plugin> WebPluginFactory::plugins() const
+{
+    QList<Plugin> plugins;
+    return plugins;
+}
+#else
 #include "clicktoflash.h"
 #include "mainapplication.h"
 #include "adblockmanager.h"
@@ -106,3 +131,4 @@ QList<QWebPluginFactory::Plugin> WebPluginFactory::plugins() const
   QList<Plugin> plugins;
   return plugins;
 }
+#endif // HAVE_QT6

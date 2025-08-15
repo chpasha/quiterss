@@ -31,7 +31,7 @@ FilterRulesDialog::FilterRulesDialog(QWidget *parent, int filterId, int feedId)
   feedsTree_->setObjectName("feedsTreeFR");
   feedsTree_->setColumnCount(2);
   feedsTree_->setColumnHidden(1, true);
-#ifdef HAVE_QT5
+#if defined HAVE_QT5 or defined HAVE_QT6
   feedsTree_->header()->setSectionsMovable(false);
 #else
   feedsTree_->header()->setMovable(false);
@@ -133,7 +133,7 @@ FilterRulesDialog::FilterRulesDialog(QWidget *parent, int filterId, int feedId)
   conditionScrollArea_->setWidgetResizable(true);
 
   conditionLayout_ = new QVBoxLayout();
-  conditionLayout_->setMargin(1);
+  conditionLayout_->setContentsMargins(1,1,1,1);
   conditionLayout_->setSpacing(1);
   if (filterId_ == -1)
     addCondition();
@@ -144,7 +144,7 @@ FilterRulesDialog::FilterRulesDialog(QWidget *parent, int filterId, int feedId)
   conditionScrollArea_->setWidget(conditionWidget_);
 
   QVBoxLayout *splitterLayoutV1 = new QVBoxLayout();
-  splitterLayoutV1->setMargin(0);
+  splitterLayoutV1->setContentsMargins(0,0,0,0);
   splitterLayoutV1->addLayout(matchLayout);
   splitterLayoutV1->addWidget(conditionScrollArea_, 1);
 
@@ -157,7 +157,7 @@ FilterRulesDialog::FilterRulesDialog(QWidget *parent, int filterId, int feedId)
   actionsScrollArea_->setFocusPolicy(Qt::NoFocus);
 
   actionsLayout_ = new QVBoxLayout();
-  actionsLayout_->setMargin(1);
+  actionsLayout_->setContentsMargins(1,1,1,1);
   actionsLayout_->setSpacing(1);
   if (filterId_ == -1)
     addAction();
@@ -168,7 +168,7 @@ FilterRulesDialog::FilterRulesDialog(QWidget *parent, int filterId, int feedId)
   actionsScrollArea_->setWidget(actionsWidget_);
 
   QVBoxLayout *splitterLayoutV2 = new QVBoxLayout();
-  splitterLayoutV2->setMargin(0);
+  splitterLayoutV2->setContentsMargins(0,0,0,0);
   splitterLayoutV2->addWidget(new QLabel(tr("Perform these actions:")));
   splitterLayoutV2->addWidget(actionsScrollArea_, 1);
 
@@ -181,7 +181,7 @@ FilterRulesDialog::FilterRulesDialog(QWidget *parent, int filterId, int feedId)
   spliter->addWidget(splitterWidget2);
 
   QVBoxLayout *rulesLayout = new QVBoxLayout();
-  rulesLayout->setMargin(0);
+  rulesLayout->setContentsMargins(0,0,0,0);
   rulesLayout->addLayout(filterNamelayout);
   rulesLayout->addWidget(spliter);
 
@@ -201,7 +201,7 @@ FilterRulesDialog::FilterRulesDialog(QWidget *parent, int filterId, int feedId)
   textWarning_->setFont(font);
 
   QHBoxLayout *warningLayout = new QHBoxLayout();
-  warningLayout->setMargin(0);
+  warningLayout->setContentsMargins(0,0,0,0);
   warningLayout->addWidget(iconWarning);
   warningLayout->addWidget(textWarning_, 1);
 
@@ -243,7 +243,7 @@ void FilterRulesDialog::setData()
     matchComboBox_->setCurrentIndex(q.value(1).toInt());
 
     itemNotChecked_ = true;
-    QStringList strIdFeeds = q.value(2).toString().split(",", QString::SkipEmptyParts);
+    QStringList strIdFeeds = q.value(2).toString().split(",", Qt::SkipEmptyParts);
     foreach (QString strIdFeed, strIdFeeds) {
       QList<QTreeWidgetItem *> treeItems =
           feedsTree_->findItems(strIdFeed,

@@ -18,7 +18,7 @@
 #ifndef NOTIFICATIONSWIDGET_H
 #define NOTIFICATIONSWIDGET_H
 
-#ifdef HAVE_QT5
+#if defined HAVE_QT5 or defined HAVE_QT6
 #include <QtWidgets>
 #else
 #include <QtGui>
@@ -81,7 +81,7 @@ private:
   QList<int> idNewsList_;
   QTimer *showTimer_;
   int timeShowNews_;
-  int screen_;
+  QScreen *screen_;
   int position_;
   int transparency_;
   int cntAllNews_;

@@ -61,7 +61,7 @@
 
 #include <QUrl>
 #include <QWidget>
-#include <QWebElement>
+#include <QVariant>
 
 class QToolButton;
 class QHBoxLayout;
@@ -91,11 +91,11 @@ private slots:
   void ensurePluginVisible();
 
 private:
-  bool checkElement(QWebElement el);
-  bool checkUrlOnElement(QWebElement el);
+  bool checkElement(QVariant el);
+  bool checkUrlOnElement(QVariant el);
   QStringList argumentNames_;
   QStringList argumentValues_;
-  QWebElement element_;
+  QVariant element_;
 
   QToolButton* loadButton_;
   QFrame* frame_;

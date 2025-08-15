@@ -265,7 +265,7 @@ void MainApplication::quitApplication()
 
 void MainApplication::showClosingWidget()
 {
-#ifdef HAVE_QT5
+#if defined HAVE_QT5 or defined HAVE_QT6
   const QRect screenGeometry = QGuiApplication::primaryScreen()->availableGeometry();
 #else
   const QRect screenGeometry = QApplication::desktop()->availableGeometry();
@@ -593,7 +593,7 @@ void MainApplication::reloadUserStyleBrowser()
   Settings settings;
   settings.beginGroup("Settings");
   QString userStyleBrowser = settings.value("userStyleBrowser", QString()).toString();
-  QWebSettings::globalSettings()->setUserStyleSheetUrl(userStyleSheet(userStyleBrowser));
+  // QWebEngineProfile::defaultProfile()->settings()->setUserStyleSheetUrl(userStyleSheet(userStyleBrowser));
   settings.endGroup();
 }
 

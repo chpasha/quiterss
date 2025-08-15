@@ -18,9 +18,10 @@
 #ifndef NEWSHEADER_H
 #define NEWSHEADER_H
 
-#ifdef HAVE_QT5
+#if defined HAVE_QT5 or defined HAVE_QT6
 #include <QtWidgets>
 #else
+#include <QPushButton>
 #include <QtGui>
 #endif
 #include <QHeaderView>
