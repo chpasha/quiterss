@@ -7,14 +7,14 @@ Multiple features are probably broken now, like additional RSS link detection wi
 
 (Debian 13)
 ```
-qt6-base-dev qt6-multimedia-dev qt6-webengine-dev qt6-5compat-dev
+qt6-base-dev qt6-multimedia-dev qt6-webengine-dev qt6-5compat-dev qt6-tools-dev-tools
 ```
 
 ## Building
 
 ```sh
 mkdir build && cd build
-qmake CONFIG+=release PREFIX=/usr/local ../QuiteRSS.pro
+qmake6 CONFIG+=release PREFIX=/usr/local ../QuiteRSS.pro
 make -j3
 make install
 ```
